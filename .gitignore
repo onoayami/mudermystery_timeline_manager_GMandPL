@@ -1,0 +1,40 @@
+# OS・エディタ
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+
+# 一時ファイル・依存物
+node_modules/
+dist/
+coverage/
+tmp/
+temp/
+*.tmp
+*.bak
+*.log
+
+# 秘密情報・証明書
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.crt
+*.cer
+*.p12
+*.pfx
+*.mobileconfig
+
+# 実機証跡・ローカル検証物
+screenshots/
+evidence/
+*_証跡/
+*_証跡.zip
+*.zip
+
+# F89ローカルHTTPSの一時生成物
+F89_Local_Test_CA.*
+f89_https.*
