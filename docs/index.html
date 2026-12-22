@@ -32,6 +32,9 @@
   li { margin: 4px 0; }
   ol li::marker { color: var(--ink); }
   ul li::marker { color: var(--red); }
+  .choice ul { padding-left: 1.2em; font-size: .9rem; }
+  .choice li { margin: 0; }
+  .choice li::marker { color: inherit; }
 </style>
 </head>
 <body>
@@ -40,7 +43,7 @@
   <p>インストール不要で、ブラウザだけで使えます。自分の役割を選ぶと、新しいタブで開きます。</p>
   <nav class="choices" aria-label="役割を選ぶ">
     <a class="choice" href="pl.html" target="_blank" rel="noopener"><small>PLAYER</small><strong>プレイヤー（PL）</strong><span>GMから届いた配布パックを読み込み、合言葉で情報を開く。メモ・時系列整理・投票・質問への回答</span></a>
-    <a class="choice gm" href="gm.html" target="_blank" rel="noopener"><small>GAME MASTER</small><strong>ゲームマスター（GM）</strong><span>シナリオの準備、情報・投票・質問の登録、配布パックの作成</span></a>
+    <a class="choice gm" href="gm.html" target="_blank" rel="noopener"><small>GAME MASTER</small><strong>ゲームマスター（GM）</strong><ul><li>シナリオの情報の登録</li><li>投票や質問の作成</li><li>PL用配布パックの作成</li></ul></a>
   </nav>
 
   <h2>使い方</h2>
