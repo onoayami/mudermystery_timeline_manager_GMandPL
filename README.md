@@ -11,7 +11,7 @@ GM用とPL用の、ブラウザで動くHTMLツールです。インストール
 
 ## 基本の使い方
 
-1. [v1リリース](https://github.com/onoayami/mudermystery_timeline_manager_GMandPL/releases/tag/v1)から、自分が使うHTMLをダウンロードします。
+1. リリースから、自分が使うHTMLをダウンロードします。
 2. HTMLをChrome・Safari・Firefoxなどで開きます。
 3. GMは配布パックを書き出し、PLへ渡します。
 4. PLは「配布パック」からファイルを読み込み、担当と合言葉を入力します。
