@@ -6,23 +6,31 @@
 <title>マーダーミステリー進行ツール</title>
 <meta name="description" content="マーダーミステリーのゲームマスター用・プレイヤー用ツール。インストール不要で、ブラウザだけで使えます。">
 <style>
-  :root { color-scheme: dark; }
+  :root { color-scheme: light; --paper: #f3ead8; --card: #fbf6ea; --ink: #2b2118; --text: #594a36;
+    --line: #cbb98f; --shade: #e1d4ae; --red: #9b2c2c; --gold: #d8a24a; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: #16212c; color: #e2e8f0; line-height: 1.75;
-    font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
-  h1 { font-size: clamp(1.3rem, 5.6vw, 1.6rem); text-wrap: balance; line-height: 1.4; margin: 0 0 8px; }
+  body { margin: 0; background: var(--paper); color: var(--text); line-height: 1.85;
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 24px 64px; }
+  h1, h2 { color: var(--ink); }
+  h1 { font-size: clamp(1.3rem, 5.6vw, 1.7rem); text-wrap: balance; line-height: 1.4; margin: 0 0 8px; }
   h2 { font-size: 1.1rem; margin: 40px 0 8px; }
   p { margin: 0; }
-  .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 28px; }
-  .choice { display: block; padding: 24px; border-radius: 12px; border: 1px solid #3d5166;
-    background: #1c2a38; color: inherit; text-decoration: none; }
-  .choice:hover { background: #24384a; border-color: #5e9fe8; }
-  .choice:focus-visible { outline: 3px solid #5e9fe8; outline-offset: 3px; }
-  .choice strong { display: block; font-size: 1.2rem; margin-bottom: 4px; }
-  .choice span { color: #9fb6cc; font-size: .95rem; }
+  .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 28px; }
+  .choice { display: block; padding: 20px 18px 22px; border: 1px solid var(--line); background: var(--card);
+    box-shadow: 3px 3px 0 var(--shade); color: var(--text); text-decoration: none; }
+  .choice:hover { border-color: var(--red); }
+  .choice:focus-visible { outline: 3px solid var(--red); outline-offset: 5px; }
+  .choice small { display: block; color: var(--red); font-size: .8rem; font-weight: 600; letter-spacing: .22em; }
+  .choice strong { display: block; color: var(--ink); font-size: 1.3rem; line-height: 1.5; margin: 6px 0 8px; }
+  .choice span { display: block; font-size: .9rem; }
+  .choice.gm { background: var(--ink); border-color: var(--ink); box-shadow: 3px 3px 0 var(--line); color: #dacab0; }
+  .choice.gm:hover { border-color: var(--gold); }
+  .choice.gm small { color: var(--gold); }
+  .choice.gm strong { color: var(--paper); }
   ol, ul { margin: 0; padding-left: 1.4em; }
   li { margin: 4px 0; }
+  li::marker { color: var(--red); font-weight: 700; }
 </style>
 </head>
 <body>
@@ -30,8 +38,8 @@
   <h1>マーダーミステリー進行ツール</h1>
   <p>インストール不要で、ブラウザだけで使えます。自分の役割を選ぶと、新しいタブで開きます。</p>
   <nav class="choices" aria-label="役割を選ぶ">
-    <a class="choice" href="pl.html" target="_blank" rel="noopener"><strong>🔍 プレイヤー（PL）</strong><span>GMから届いた配布パックを読み込み、合言葉で情報を開く。メモ・時系列整理・投票・質問への回答</span></a>
-    <a class="choice" href="gm.html" target="_blank" rel="noopener"><strong>🎩 ゲームマスター（GM）</strong><span>シナリオの準備、情報・投票・質問の登録、配布パックの作成</span></a>
+    <a class="choice" href="pl.html" target="_blank" rel="noopener"><small>PLAYER</small><strong>プレイヤー（PL）</strong><span>GMから届いた配布パックを読み込み、合言葉で情報を開く。メモ・時系列整理・投票・質問への回答</span></a>
+    <a class="choice gm" href="gm.html" target="_blank" rel="noopener"><small>GAME MASTER</small><strong>ゲームマスター（GM）</strong><span>シナリオの準備、情報・投票・質問の登録、配布パックの作成</span></a>
   </nav>
 
   <h2>使い方</h2>
