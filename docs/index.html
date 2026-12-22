@@ -7,7 +7,7 @@
 <meta name="description" content="マーダーミステリーのゲームマスター用・プレイヤー用ツール。インストール不要で、ブラウザだけで使えます。">
 <style>
   :root { color-scheme: light; --paper: #f3ead8; --card: #fbf6ea; --ink: #2b2118; --text: #594a36;
-    --line: #cbb98f; --shade: #e1d4ae; --red: #9b2c2c; --gold: #d8a24a; }
+    --line: #cbb98f; --red: #9b2c2c; --gold: #d8a24a; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--paper); color: var(--text); line-height: 1.85;
     font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", system-ui, sans-serif; }
@@ -17,20 +17,21 @@
   h2 { font-size: 1.1rem; margin: 40px 0 8px; }
   p { margin: 0; }
   .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 28px; }
-  .choice { display: block; padding: 20px 18px 22px; border: 1px solid var(--line); background: var(--card);
-    box-shadow: 3px 3px 0 var(--shade); color: var(--text); text-decoration: none; }
+  .choice { display: block; padding: 24px; border-radius: 12px; border: 1px solid var(--line); background: var(--card);
+    color: var(--text); text-decoration: none; }
   .choice:hover { border-color: var(--red); }
   .choice:focus-visible { outline: 3px solid var(--red); outline-offset: 5px; }
   .choice small { display: block; color: var(--red); font-size: .8rem; font-weight: 600; letter-spacing: .22em; }
   .choice strong { display: block; color: var(--ink); font-size: 1.3rem; line-height: 1.5; margin: 6px 0 8px; }
   .choice span { display: block; font-size: .9rem; }
-  .choice.gm { background: var(--ink); border-color: var(--ink); box-shadow: 3px 3px 0 var(--line); color: #dacab0; }
+  .choice.gm { background: var(--ink); border-color: var(--ink); color: #dacab0; }
   .choice.gm:hover { border-color: var(--gold); }
   .choice.gm small { color: var(--gold); }
   .choice.gm strong { color: var(--paper); }
   ol, ul { margin: 0; padding-left: 1.4em; }
   li { margin: 4px 0; }
-  li::marker { color: var(--red); font-weight: 700; }
+  ol li::marker { color: var(--ink); }
+  ul li::marker { color: var(--red); }
 </style>
 </head>
 <body>
