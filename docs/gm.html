@@ -97,6 +97,17 @@
         .person-pop .pp-empty { font-size: 0.78rem; color: #9fb6cc; }
         .gm-sep { border: none; border-top: 1px solid #3d5166; margin: 10px 0 12px; }
         .gm-note { font-size: 0.8rem; color: #8fa3b8; margin-bottom: 10px; line-height: 1.6; }
+        .gm-note p { margin: 0; }
+        .gm-note ul { margin: 6px 0 0; padding-left: 1.4em; }
+        .gm-note li { margin: 2px 0; }
+        .gm-note-more { margin-top: 8px; }
+        .gm-note-more > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-strong); color: var(--text); font-weight: 700; }
+        .gm-note-more > summary::-webkit-details-marker { display: none; }
+        .gm-note-more > summary .gm-toggle-chevron { width: 12px; height: 12px; flex: 0 0 12px; }
+        .gm-note-more[open] > summary .gm-toggle-chevron { transform: rotate(180deg); }
+        .gm-note-more h3 { margin: 12px 0 0; font-size: 0.82rem; color: var(--text); }
+        .gm-note-more h3 + ul { margin-top: 2px; }
+        @media (pointer: coarse) { .gm-note-more > summary { min-height: var(--control); } }
         .gm-title-row { font-size: 0.85rem; color: #cfe3f5; }
         .gm-title-row + .gm-title-row { margin-top: 4px; }
         input[type="text"], textarea { background: #2a394c; border: 1px solid #3d5166; border-radius: 6px; color: #e2e8f0; padding: 6px 8px; font-size: 0.85rem; }
@@ -1740,12 +1751,52 @@
           </div>
         </div>
         <div class="gm-note">
-          マーダーミステリーのGM向けツールです。<br />①でフェーズとキャラクターを登録します。<br />②で「どのフェーズで、誰に向けた情報を、どの合言葉で開く」を決めて登録します。<br />③右上の「📦
-          パック書き出し」を押すと、配布ファイル「パック名.mmpack.json」ができます。<br />配布ファイルにGMメモや合言葉の一覧は入りません。<br />・<b>作業の保存・引っ越しには「💾 GM保存用に書き出し」を使ってください。</b>GMメモや全合言葉も入った「パック名_GM保存用.mmgm.json」ができます。自分で決めたパスワードで暗号化され、<b>パスワードを忘れると戻せません</b>。このファイルはPLに渡さないでください。<br />・⚠ 以前の版（v1）で書き出した配布ファイルには、GMメモや全合言葉などのGM作業データが入っています。PLに渡す分は、この版で書き出し直してください。<br />・参加者には、PL用アプリと配布ファイル（.mmpack.json）だけを渡してください。<br />・作成中の内容はこのブラウザに自動保存されます。ブラウザ保存は暗号化されますが、共有端末では専用プロファイルを使用してください。<br />・同じGM用HTMLを複数のタブで同時に編集しないでください。後から保存された内容で上書きされることがあります。<br />・GM保存用ファイルは、「📂
-          パック取り込み」で選んでパスワードを入れると、GMメモも含めて編集状態に戻せます。<br />・情報の行は⠳をつかんでドラッグしても並べ替えられます。情報・文章・🎯目標・特殊欄・得点計算をまとめて登録したい時は「📄
-          テンプレCSV」を埋めて「📂
-          CSV取り込み」してください。「項目」の欄で、情報・文章・目標・目標詳細・得点規定・特殊欄・特殊欄詳細・採点項目・結果設定を分けられます。「見出し」がタイトル、「内容」が本文で、「目標詳細」「得点規定」「特殊欄詳細」の行はすぐ上の目標・特殊欄にタブを分けて足されます。特殊欄は「項目」に『特殊欄：🏛 館内ルール』のように書くと、その名前（絵文字も可）がPLの小見出しになり、同じパック内の次の特殊欄にも引き継がれます。名前を書かない特殊欄はPLでは「✨ 特殊欄」にまとまります。特殊欄は通常のフェーズでも使えます（「フェーズ種別」を特殊欄にすると、そのフェーズ全体が特殊欄だけになり、開いたあとも残ります）。得点計算を使うときは「フェーズ種別」に得点計算と書いてください（地図・投票・質問はCSVでは扱えません）。「項目」の欄がない旧形式のCSVもこれまでどおり読み込めます。<br />・CSVは何回でも、一度に何ファイルでも取り込めます。<b>すでに登録されているのとまったく同じ行・同じ目標は増えず、新しいものだけが追加されます</b>（修正した行は「別の新しい行」として追加されるので、古い行は手で消してください）。<br /><br />書き出したファイルをプレイヤーに配り、PL用アプリの「🔐
-          配布パック」から読み込んでもらい、合言葉を入力すると、登録した情報が共有されます。
+          <p>マーダーミステリーのGM向けツールです。<br />①でフェーズとキャラクターを登録します。<br />②で「どのフェーズで、誰に向けた情報を、どの合言葉で開く」を決めて登録します。<br />③右上の「📦 パック書き出し」を押すと、配布ファイル「パック名.mmpack.json」ができます。</p>
+          <ul>
+            <li><b>作業の保存・引っ越しには「💾 GM保存用に書き出し」を使ってください。</b>GMメモや全合言葉も入った「パック名_GM保存用.mmgm.json」ができます。自分で決めたパスワードで暗号化され、<b>パスワードを忘れると戻せません</b>。このファイルはPLに渡さないでください。</li>
+            <li>CSVは何回でも、一度に何ファイルでも取り込めます。<b>すでに登録されているのとまったく同じ行・同じ目標は増えず、新しいものだけが追加されます</b>（修正した行は「別の新しい行」として追加されるので、古い行は手で消してください）。</li>
+            <li>書き出したファイルをプレイヤーに配り、PL用アプリの「🔐 配布パック」から読み込んでもらい、合言葉を入力すると、登録した情報が共有されます。</li>
+          </ul>
+          <details class="gm-note-more" id="gmNoteMore">
+            <summary><svg class="gm-toggle-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>くわしい使い方と注意</summary>
+            <h3>PLに渡すファイル</h3>
+            <ul>
+              <li>参加者には、PL用アプリと配布ファイル（.mmpack.json）だけを渡してください。</li>
+              <li>配布ファイルにGMメモや合言葉の一覧は入りません。</li>
+              <li>⚠ 以前の版（v1）で書き出した配布ファイルには、GMメモや全合言葉などのGM作業データが入っています。PLに渡す分は、この版で書き出し直してください。</li>
+            </ul>
+            <h3>保存と復元</h3>
+            <ul>
+              <li>作成中の内容はこのブラウザに自動保存されます。ブラウザ保存は暗号化されますが、共有端末では専用プロファイルを使用してください。</li>
+              <li>同じGM用HTMLを複数のタブで同時に編集しないでください。後から保存された内容で上書きされることがあります。</li>
+              <li>GM保存用ファイルは、「📂 パック取り込み」で選んでパスワードを入れると、GMメモも含めて編集状態に戻せます。</li>
+            </ul>
+            <h3>情報の並べ替え</h3>
+            <ul>
+              <li>情報の行は、⠳をつかんでドラッグすると並べ替えられます。</li>
+            </ul>
+            <h3>CSVでまとめて登録する</h3>
+            <ul>
+              <li>「📄 テンプレCSV」を埋めて、「📂 CSV取り込み」で読み込みます。</li>
+              <li>登録できるもの：情報・文章・🎯目標・特殊欄・得点計算（地図・投票・質問はCSVでは扱えません）</li>
+              <li>「項目」の欄がない旧形式のCSVも、これまでどおり読み込めます。</li>
+            </ul>
+            <h3>CSVの書き方</h3>
+            <ul>
+              <li><b>項目</b>：行の種類を書きます。情報／文章／目標／目標詳細／得点規定／特殊欄／特殊欄詳細／採点項目／結果設定</li>
+              <li><b>見出し</b>：タイトル</li>
+              <li><b>内容</b>：本文</li>
+              <li>「目標詳細」「得点規定」「特殊欄詳細」の行は、すぐ上の目標・特殊欄にタブを分けて足されます。</li>
+              <li>得点計算を使うときは、「フェーズ種別」に「得点計算」と書きます。</li>
+            </ul>
+            <h3>CSVでの特殊欄</h3>
+            <ul>
+              <li><b>名前を付ける</b>：「項目」に『特殊欄：🏛 館内ルール』のように書くと、その名前（絵文字も可）がPLの小見出しになります。同じパック内の次の特殊欄にも引き継がれます。</li>
+              <li><b>名前を付けない</b>：PLでは「✨ 特殊欄」にまとまります。</li>
+              <li><b>通常のフェーズに入れる</b>：ほかの情報と一緒に使えます。</li>
+              <li><b>特殊欄だけのフェーズにする</b>：「フェーズ種別」を「特殊欄」にします。そのフェーズ全体が特殊欄だけになり、開いたあとも残ります。</li>
+            </ul>
+          </details>
         </div>
         <hr class="gm-sep" />
         <div class="gm-title-row">
